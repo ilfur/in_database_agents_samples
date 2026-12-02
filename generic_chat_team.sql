@@ -1,6 +1,17 @@
 -- dont forget to create the OLLAMA_GEMMA4_PROFILE first
 -- and perhaps some credentials too, used in the profile.
 -- AND allow access to the litellm provider through a database ACL
+
+BEGIN
+      DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
+        host => 'litellm.xxx.yyy.zzz',
+        ace  => xs$ace_type(privilege_list => xs$name_list('http'),
+                    principal_name => 'CHANGEME',
+                    principal_type => xs_acl.ptype_db)
+       );
+END;
+/
+ 
  BEGIN
   DBMS_CLOUD.CREATE_CREDENTIAL(
     credential_name => 'LITELLM_CRED',
