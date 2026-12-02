@@ -1,4 +1,30 @@
-
+-- dont forget to create the OLLAMA_GEMMA4_PROFILE first
+-- and perhaps some credentials too, used in the profile.
+-- AND allow access to the litellm provider through a database ACL
+ BEGIN
+  DBMS_CLOUD.CREATE_CREDENTIAL(
+    credential_name => 'LITELLM_CRED',
+    username => 'Bearer',
+    password => 'THESECRETKEY' );
+ END;
+/
+  
+BEGIN
+  DBMS_CLOUD_AI.CREATE_PROFILE(
+    profile_name => 'OLLAMA_GEMMA4_PROFILE',
+    attributes   => '{
+      "provider": "openai",
+      "model": "myfavoriteLLM",
+      "provider_endpoint": "https://litellm.xxx.yyy.zzz"
+      "credential_name": "LITELLM_CRED",
+      "temperature": "0.1",
+      "max_tokens": "16384",
+      "conversation": "true",
+      "object_list": [{"owner": "SALES", "name": "ORDERS"}]
+    }'
+  );
+END;
+/
 
 -- Generated from Agent Teams map
 -- Create order: TOOLS, TASKS, AGENTS, TEAM
