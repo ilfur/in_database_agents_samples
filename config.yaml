@@ -1,0 +1,16 @@
+general_settings:
+  master_key: THEMASTERKEY
+model_list:
+- model_name: myfavoriteLLM
+  litellm_params:
+    model: ollama/gemma4:e4b
+    api_base: https://ollama.xxx.yyy.zzz.nip.io
+    reasoning_effort: none
+- model_name: myfavoriteChattyLLM
+  litellm_params:
+    model: ollama/gemma4:e4b
+    api_base: https://ollama.xxx.yyy.zzz.nip.io
+    reasoning_effort: high
+litellm_settings:
+  callbacks:
+    - reasoning_hook.force_max_tokens
