@@ -13,4 +13,4 @@ model_list:
     reasoning_effort: high
 litellm_settings:
   callbacks:
-    - reasoning_hook.force_max_tokens
+    - max_token_hook.force_max_tokens
